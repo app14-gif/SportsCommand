@@ -1,6 +1,6 @@
-# Touchline — Football Command Centre
+# SportsCommand — Touchline Football Command Centre
 
-A beginner-friendly football monitor and dark browser dashboard built with Python, Flask, HTML, CSS and JavaScript. The dashboard reads real match data from the ESPN football scoreboard endpoints and does not add sample fixtures or scores.
+Sports Command Centre: a beginner-friendly football monitor and dark browser dashboard built with Python, Flask, HTML, CSS and JavaScript. The dashboard reads real match data from the ESPN football scoreboard endpoints and does not add sample fixtures or scores.
 
 ## What it includes
 
