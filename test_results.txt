@@ -1,0 +1,15 @@
+test_dashboard_rejects_unconfigured_league (test_football_monitor.DashboardRouteTests.test_dashboard_rejects_unconfigured_league) ... ok
+test_dashboard_returns_data_for_configured_league (test_football_monitor.DashboardRouteTests.test_dashboard_returns_data_for_configured_league) ... ok
+test_dashboard_surfaces_provider_error (test_football_monitor.DashboardRouteTests.test_dashboard_surfaces_provider_error) ... ok
+test_cache_is_used_unless_refresh_is_forced (test_football_monitor.FootballMonitorTests.test_cache_is_used_unless_refresh_is_forced) ... ok
+test_empty_event_lists_are_valid_and_timeout_is_reported (test_football_monitor.FootballMonitorTests.test_empty_event_lists_are_valid_and_timeout_is_reported) ... ok
+test_favourite_summary_only_uses_returned_fixtures (test_football_monitor.FootballMonitorTests.test_favourite_summary_only_uses_returned_fixtures) ... ok
+test_invalid_scoreboard_shape_is_reported (test_football_monitor.FootballMonitorTests.test_invalid_scoreboard_shape_is_reported) ... ok
+test_live_and_completed_statuses_use_espn_status_and_scores (test_football_monitor.FootballMonitorTests.test_live_and_completed_statuses_use_espn_status_and_scores) ... ok
+test_missing_teams_are_skipped_not_fabricated (test_football_monitor.FootballMonitorTests.test_missing_teams_are_skipped_not_fabricated) ... ok
+test_scheduled_zero_scores_are_not_shown_as_a_result (test_football_monitor.FootballMonitorTests.test_scheduled_zero_scores_are_not_shown_as_a_result) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+OK

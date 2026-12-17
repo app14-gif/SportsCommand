@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101211">
+  <title>{{ title }} — Football Command Centre</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Touchline home">
+        <span class="brand-mark">T</span>
+        <span class="brand-copy"><strong>touchline</strong><small>SPORTS COMMAND</small></span>
+      </a>
+
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="my-sports"><span class="nav-icon">◈</span>My Sports</button>
+        <button class="nav-item" data-view="live"><span class="live-nav-dot"></span>Live Now<span class="nav-count" id="live-count">0</span></button>
+        <button class="nav-item" data-view="upcoming"><span class="nav-icon">◷</span>Coming Up</button>
+        <button class="nav-item" data-view="results"><span class="nav-icon">◉</span>Latest Results</button>
+        <button class="nav-item" data-view="standings"><span class="nav-icon">▤</span>Standings</button>
+        <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span>Explore</button>
+      </nav>
+
+      <div class="side-label competition-label">COMPETITIONS</div>
+      <label class="select-wrap">
+        <span class="sr-only">Select competition</span>
+        <select id="league-select">
+          {% for league in leagues %}
+          <option value="{{ league.shortcut }}">{{ league.name }} · {{ league.country }}</option>
+          {% endfor %}
+        </select>
+        <span class="select-chevron">⌄</span>
+      </label>
+
+      <div class="sidebar-bottom">
+        <div class="source-note"><span class="source-dot"></span><span>Scoreboard data<br><small>{{ source_name }} · football</small></span></div>
+        <div class="profile">
+          <div class="avatar">FC</div>
+          <div><strong>Football fan</strong><small>Personal dashboard</small></div>
+          <span class="profile-more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Football</strong></div>
+        <div class="topbar-actions">
+          <div class="freshness" id="freshness"><span class="freshness-dot"></span><span>Waiting for first update</span></div>
+          <button class="icon-button refresh-button" id="refresh-button" aria-label="Refresh football data" title="Refresh now">↻</button>
+          <div class="top-avatar">F</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>YOUR MATCHDAY, AT A GLANCE</div>
+            <h1>Football, <span>in focus.</span></h1>
+            <p class="welcome-copy">The moments that matter, all on one touchline.</p>
+          </div>
+          <div class="welcome-tools">
+            <label class="auto-refresh">
+              <span class="auto-icon">⟳</span>
+              <span>Auto refresh</span>
+              <select id="refresh-select" aria-label="Automatic refresh interval" data-default="{{ refresh_interval }}">
+                <option value="60">1 min</option>
+                <option value="120">2 min</option>
+                <option value="300">5 min</option>
+                <option value="0">Off</option>
+              </select>
+            </label>
+            <button class="button button-primary" id="refresh-main"><span>↻</span> Refresh</button>
+          </div>
+        </section>
+
+        <section class="summary-banner" aria-live="polite">
+          <div class="summary-orb">✳</div>
+          <div class="summary-text"><span class="summary-kicker">YOUR TOUCHLINE BRIEFING</span><p id="summary">Checking the latest football data…</p></div>
+          <span class="summary-date" id="today-label"></span>
+        </section>
+
+        <section class="content-heading">
+          <div><h2 id="view-title">Your matchday</h2><p id="view-description">A personal view of the competitions and teams you follow.</p></div>
+          <div class="search-wrap"><span class="search-icon">⌕</span><input id="search-input" type="search" placeholder="Search teams or fixtures" autocomplete="off"><kbd>Ctrl K</kbd></div>
+        </section>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+        <section id="highlights-section" class="highlights-section">
+          <div class="section-title-row"><h3>Worth a look</h3><span class="section-caption">BASED ON SOURCE DATA</span></div>
+          <div id="highlights" class="highlight-grid"></div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel matches-panel" id="matches-panel">
+            <div class="panel-heading"><div><h3 id="matches-title">Coming up</h3><p id="matches-subtitle">Fixtures listed by the competition</p></div><span class="panel-icon">⚽</span></div>
+            <div id="matches-list" class="match-list"></div>
+            <div id="empty-state" class="empty-state" hidden><span class="empty-ball">⚽</span><strong id="empty-title">No fixtures to show</strong><p id="empty-copy">Try another view or competition.</p></div>
+          </section>
+
+          <section class="panel table-panel" id="table-panel">
+            <div class="panel-heading"><div><h3>League table</h3><p id="table-subtitle">Current competition standings</p></div><span class="table-link">TABLE <span>↗</span></span></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>#</th><th>CLUB</th><th>PL</th><th>GD</th><th>PTS</th><th></th></tr></thead>
+                <tbody id="standings-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footnote" id="table-footnote">Standings are not available from this scoreboard feed.</div>
+          </section>
+        </div>
+
+        <section class="panel explore-panel" id="explore-panel" hidden>
+          <div class="panel-heading"><div><h3>Explore football</h3><p>Browse teams and competitions returned by the selected feed.</p></div><span class="panel-icon">⌕</span></div>
+          <div id="explore-content" class="explore-content"></div>
+          <div class="coverage-note"><span>ⓘ</span><p>These ESPN scoreboard feeds provide match fixtures and results, but not league tables or player profiles. The dashboard does not fill those gaps with sample data.</p></div>
+        </section>
+
+        <footer class="page-footer">
+          <span>Made for the love of the game.</span>
+          <span>Score data by <a href="{{ source_url }}" target="_blank" rel="noreferrer">{{ source_name }}</a></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

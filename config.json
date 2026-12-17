@@ -1,0 +1,28 @@
+{
+  "app": {
+    "title": "Touchline",
+    "cache_seconds": 90,
+    "refresh_interval_seconds": 120,
+    "request_timeout_seconds": 10,
+    "recent_results_days": 7
+  },
+  "data_source": {
+    "name": "ESPN",
+    "base_url": "https://site.api.espn.com/apis/site/v2/sports",
+    "attribution_url": "https://www.espn.com/soccer/"
+  },
+  "leagues": [
+    {
+      "sport": "soccer",
+      "shortcut": "eng.1",
+      "name": "English Premier League",
+      "country": "England"
+    },
+    {
+      "sport": "soccer",
+      "shortcut": "sco.1",
+      "name": "Scottish Premiership",
+      "country": "Scotland"
+    }
+  ]
+}

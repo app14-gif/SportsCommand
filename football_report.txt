@@ -1,0 +1,17 @@
+TOUCHLINE FOOTBALL REPORT
+Generated: 2026-12-17 11:17 UTC
+Source: ESPN
+
+English Premier League
+Data checked: 2026-12-17T11:17:43.190061+00:00
+Fixtures loaded: 15
+Live: 0 | Scheduled: 5 | Completed: 10
+  No matches are confirmed in progress by the available source data.
+Standings are not provided by the ESPN scoreboard.
+
+Scottish Premiership
+Data checked: 2026-12-17T11:17:48.988054+00:00
+Fixtures loaded: 8
+Live: 0 | Scheduled: 4 | Completed: 4
+  No matches are confirmed in progress by the available source data.
+Standings are not provided by the ESPN scoreboard.
